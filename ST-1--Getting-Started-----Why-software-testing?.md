@@ -16,7 +16,7 @@ This looks like a very simple program to implement; maybe even an exercise for a
 
 A first implementation in Java could be as follows:
 
-'''java
+´´´java
 public class NumFinder {
   private int smallest = Integer.MAX_VALUE;
   private int largest = Integer.MIN_VALUE;
@@ -30,7 +30,7 @@ public class NumFinder {
 
   // getters for smallest and largest
 }
-'''
+´´´
 
 The idea behind the code is as follows: we go through all the elements of the nums list and store the smallest and the largest numbers in two different variables. If n is smaller than the smallest number we have seen so far, we replace the smallest number by n. The same idea applies to the largest number: if n is bigger than the largest number, we just replace it by n.
 
