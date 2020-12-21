@@ -16,19 +16,19 @@ Let us walk through the main flow (indicated by the solid dashes in the diagram)
 
 - With a better understanding of the domain, the developer then dives into (TDD) development cycles, with the goal of building the feature itself. In these cycles, developers:
 
-  -- Use good weather/conformance tests to support the development of the feature.
-  -- Design their classes with testability in mind. Small units are favoured in comparison to larger units.
-  -- Think of the contracts (i.e., pre-conditions, post-conditions, and invariants) that classes/components will offer, and even automate some of them as property-based testings.
-  -- Build enough test infrastructure to support the fast development and execution of the test cases.
-  -- Continuously refactor production and test code.
-  -- Perform state testing or interaction testing, according to the problem in hands. Mock objects and clear contracts play an important role in case of interaction testing.
-  -- Go back to domain analysis whenever a deeper understanding of the requirements is necessary.
+  - Use good weather/conformance tests to support the development of the feature.
+  - Design their classes with testability in mind. Small units are favoured in comparison to larger units.
+  - Think of the contracts (i.e., pre-conditions, post-conditions, and invariants) that classes/components will offer, and even automate some of them as property-based testings.
+  - Build enough test infrastructure to support the fast development and execution of the test cases.
+  - Continuously refactor production and test code.
+  - Perform state testing or interaction testing, according to the problem in hands. Mock objects and clear contracts play an important role in case of interaction testing.
+  - Go back to domain analysis whenever a deeper understanding of the requirements is necessary.
 
 - With the new set of (apparently working) classes, the developer changes its focus to rigorous testing. The goal is clear: to find as many bugs and to devise strong test suites that would alarm them in case of regressions.
 
-  -- The set of new classes (each of them with a specific architectural role and responsibility within the software system) goes through test level analysis. In other words, developers decide whether to apply unit, integration, or system testing for each of the emerged classes.
-  -- Developers exercise the boundaries of the system (using the equivalence partitioning devised during domain analysis) as well as the structure of the produced source code (which might as well contain implementation details that were not captured by the requirements).
-  -- The context and the test level analysis are taken into consideration, e.g., a database-related class will be exercised by means of an integration testing, or a web system will have tests for both its client side, server side, and their integration.
+  - The set of new classes (each of them with a specific architectural role and responsibility within the software system) goes through test level analysis. In other words, developers decide whether to apply unit, integration, or system testing for each of the emerged classes.
+  - Developers exercise the boundaries of the system (using the equivalence partitioning devised during domain analysis) as well as the structure of the produced source code (which might as well contain implementation details that were not captured by the requirements).
+  - The context and the test level analysis are taken into consideration, e.g., a database-related class will be exercised by means of an integration testing, or a web system will have tests for both its client side, server side, and their integration.
  
 - With the best set of test cases, developers then rely on intelligent testing tools to complement their test cases. Mutation testing, test case generation, and static analysis tools are among the recommended intelligent testing tools. Depending on the domain, (automated) fuzz and security testing might also be leveraged.
 
