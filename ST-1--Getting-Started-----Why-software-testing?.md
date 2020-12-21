@@ -16,6 +16,7 @@ This looks like a very simple program to implement; maybe even an exercise for a
 
 A first implementation in Java could be as follows:
 
+```java
 public class NumFinder {
   private int smallest = Integer.MAX_VALUE;
   private int largest = Integer.MIN_VALUE;
@@ -29,7 +30,7 @@ public class NumFinder {
 
   // getters for smallest and largest
 }
-
+```
 
 The idea behind the code is as follows: we go through all the elements of the nums list and store the smallest and the largest numbers in two different variables. If n is smaller than the smallest number we have seen so far, we replace the smallest number by n. The same idea applies to the largest number: if n is bigger than the largest number, we just replace it by n.
 
@@ -37,7 +38,7 @@ A common technique developers use (which we will try as much as possible to conv
 
 For the sake of the argument, let us do a "small check" on the program we just wrote. A simple way of doing it would be to come up with a "main" method that exercises the program a few times. Suppose that the developer then tried their implementation with 4, 25, 7, and 9 as inputs.
 
-
+```java
 public class NumFinderMain {
 
   public static void main (String[] args) {
@@ -48,7 +49,7 @@ public class NumFinderMain {
     System.out.println(nf.getSmallest());
   }
 }
-
+```
 
 The output of this program is: 25, 4. This means the implementation works as expected. In a larger context, this would mean that the developer can ship this new implementation to the final user, and let them use this new feature. Can we really...?
 
@@ -61,7 +62,7 @@ We have just found a bug. This is maybe the right time for a reflection: if bugs
 Before anything else, let us just fix the bug. Back to the source code, we see that the bug is actually caused by the else if instruction.
 The else if should actually just be an if. Take a moment to understand why.
 
-
+```java
 public class NumFinder {
   private int smallest = Integer.MAX_VALUE;
   private int largest = Integer.MIN_VALUE;
@@ -77,7 +78,7 @@ public class NumFinder {
 
   // getters for smallest and largest
 }
-
+```
 
 Again, this is indeed a trivial bug. Once you have found it, it might indeed look like an unfortunate mistake. But this kind of mistakes can and do happen all the time. Why? The answer is simple: developers deal with highly complex software systems. Software systems that are composed of millions (if not billions) of lines of code. Software that generates tons of data per second. Software that communicates with hundreds (if not thousands) of external systems in an asynchronous and distributed manner. Software that has millions of user requests per hour. It is simply impossible to predict, during development time, everything that can happen.
 
