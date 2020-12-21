@@ -10,7 +10,7 @@ Let us walk through the main flow (indicated by the solid dashes in the diagram)
 
 - Any software development activity starts with requirements. These requirements are often in form of text (e.g., UML use cases, agile user stories).
 
-  -- Exploring whether an abstract model can be derived might facilitate the design and the testing of the functionality later on. Common models are state machines, decision tables, activity diagrams, etc.
+  - Exploring whether an abstract model can be derived might facilitate the design and the testing of the functionality later on. Common models are state machines, decision tables, activity diagrams, etc.
 
 - Given the requirement (and maybe some abstract model), the developer then performs some initial domain analysis. The developer explores the input and output domains, and judiciously partitions the domain into a set of equivalent classes.
 
