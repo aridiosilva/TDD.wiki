@@ -219,28 +219,30 @@ Let us focus on the bug caused by the (2,3,17) input:
 
 The (1,3,17) and (2,3,17) inputs exercise precisely the boundary between the not enough bars and the need for small + big bars partitions.
 
-![chocolate boundaries](https://github.com/aridiosilva/TDD/blob/main/chocolate-boundaries.png)
-
 Let us now explore the boundaries between other partitions. The figure below shows which boundaries can happen (and that we should test):
 
-Boundaries in the chocolate bars problem
+![Boundaries in the chocolate bars problem](https://github.com/aridiosilva/TDD/blob/main/chocolate-boundaries.png)
 
 Looking at the only big bars partition, we should find inputs that transition from this partition to another one:
 
-(10, 1, 10) returns 5. This input belongs to the need small + big bars partition.
-(10, 2, 10) returns 0. This input belongs to the need only big bars partition.
+* (10, 1, 10) returns 5. This input belongs to the need small + big bars partition.
+* (10, 2, 10) returns 0. This input belongs to the need only big bars partition.
+
 Finally, with the only small bars partition:
 
-(3, 2, 3) returns 3. We need only small bars here, and therefore, this input belongs to the only small bars partition.
-(2, 2, 3) returns -1. We can't make the boxes. This input belongs to the Not enough bars partition.
+* (3, 2, 3) returns 3. We need only small bars here, and therefore, this input belongs to the only small bars partition.
+* (2, 2, 3) returns -1. We can't make the boxes. This input belongs to the Not enough bars partition.
+
 A partition might have boundaries with more than just a single other partition. The only small bars partition has boundaries not only with the not enough bars partition (as we saw above), but also with the only big bars partition:
 
-(4, 2, 4) returns 4. We need only small bars here, and therefore, this input belongs to the only small bars partition.
-(4, 2, 5) returns 0. We need only big bars here, and therefore, this input belongs to the only big bars partition.
+* (4, 2, 4) returns 4. We need only small bars here, and therefore, this input belongs to the only small bars partition.
+* (4, 2, 5) returns 0. We need only big bars here, and therefore, this input belongs to the only big bars partition.
+
 A lesson we learn from this example is that boundary bugs may not only emerge out of "clear if conditions" we see in the implementation. Boundary bugs also happen in more subtle interactions among partitions.
 
 
-Automating boundary testing with JUnit (via parameterised tests)
+## Automating boundary testing with JUnit (via parameterised tests)
+
 You might have noticed that in the domain matrix we always have a certain number of input values and, implicitly, an expected output value. We could just implement the boundary tests by making a separate method for each test, or by grouping them per boundary, as we have been doing so far.
 
 However, the number of test methods can quickly become large and unmanageable. Moreover, the code in these test methods will be largely the same, as they all have the same structure, only with different input and output values.
@@ -251,6 +253,7 @@ For each parameter you want to pass to the "template test method", you define a 
 
 The next step is to feed JUnit with a list of inputs which will be passed to the test method. In general, these values are provided by a Source. Here, we will make use of a CsvSource. With it, each test case is given as a comma-separated list of input values. To execute multiple tests with the same test method, the CsvSource expects list of strings, where each string represents the input and output values for one test case. The CsvSource is an annotation itself, so in an implementation it would look like the following: @CsvSource({"value11, value12", "value21, value22", "value31, value32", ...})
 
+```java
 @ParameterizedTest(name = "small={0}, big={1}, total={2}, result={3}")
     @CsvSource({
       // The total is higher than the amount of small and big bars.
@@ -267,8 +270,12 @@ The next step is to feed JUnit with a list of inputs which will be passed to the
         int result = new ChocolateBars().calculate(small, big, total);
         Assertions.assertEquals(expectedResult, result);
     }
-Some developers prefer not to pass a list of CSV/strings. For those, JUnit provides a @MethodSource option, which allows developers to provide the input for the parameterised test through a method. The developer simply needs to define a method that returns a Stream<Arguments> (and set the name of this method in the @MethodSource annotation). See the implementation below:
+````
 
+Some developers prefer not to pass a list of CSV/strings. For those, JUnit provides a @MethodSource option, which allows developers to provide the input for the parameterised test through a method. The developer simply needs to define a method that returns a Stream<Arguments> (and set the name of this method in the 
+@MethodSource annotation). See the implementation below:
+
+```java
 public class ChocolateBarsTest {
 
     @ParameterizedTest(name = "small={0}, big={1}, total={2}, result={3}")
@@ -308,63 +315,78 @@ public class ChocolateBarsTest {
 
     }
 }
-You can see all these implementation in our GitHub repository: https://github.com/sttp-book/code-examples/tree/master/src/test/java/tudelft/chocolate.
+```
 
+You can see all these implementation in our GitHub repository: 
 
-The CORRECT way
+(https://github.com/sttp-book/code-examples/tree/master/src/test/java/tudelft/chocolate)
+
+## The CORRECT way
+
 The book Pragmatic Unit Testing in Java 8 with JUnit, by Langr, Hunt, and Thomas, has an interesting discussion about boundary conditions. Authors call it the CORRECT way, as each letter represents one boundary condition to consider:
 
-Conformance:
+* **Conformance**:
 
-Many data elements must conform to a specific format. Example: e-mail addresses (always name@domain). If you expect an e-mail address, and you do not receive one, your software might crash.
-Required action: Test what happens when your input is not in conformance with what is expected.
-Ordering:
+  - Many data elements must conform to a specific format. Example: e-mail addresses (always name@domain). If you expect an e-mail address, and you do not receive one, your software might crash.
+  - Required action: Test what happens when your input is not in conformance with what is expected.
 
-Some inputs might come in a specific order. Imagine a system that receives different products to be inserted in a basket. The order of the data might influence the output. What happens if the list is ordered? Unordered?
-Required action: Make sure our program works even if the data comes in an unordered manner (or return an elegant failure to user, avoiding the crash).
-Range:
+* **Ordering**:
 
-Inputs should usually be within a certain range. Example: Age should always be greater than 0 and smaller than 125.
-Required action: Test what happens when we provide inputs that are outside of the expected range.
-Reference:
+  - Some inputs might come in a specific order. Imagine a system that receives different products to be inserted in a basket. The order of the data might influence the output. What happens if the list is ordered? Unordered?
+  - Required action: Make sure our program works even if the data comes in an unordered manner (or return an elegant failure to user, avoiding the crash).
 
-In OOP systems, objects refer to other objects. Sometimes the relationships between the objects are extensive and there may be external dependencies. What happens if these dependencies do not behave as expected?
-Required action: When testing a method, consider:
-What it references outside its scope
-What external dependencies it has
-Whether it depends on the object being in a certain state
-Any other conditions that must exist
-Existence:
+* ** Range**:
 
-Does "something" really exist? What if it does not? Imagine you query a database, and your database returns an empty result. Will our software behave correctly?
-Required action: Does the system behave correctly when something that is expected to exist, does not?
-Cardinality:
+  - Inputs should usually be within a certain range. Example: Age should always be greater than 0 and smaller than 125.
+   - Required action: Test what happens when we provide inputs that are outside of the expected range.
 
-In simple words, our loop performed one step less (or more) than it should.
-Required action: Test loops in different situations, such as when it actually performs zero iterations, one iterations, or many. (Loops are further discussed in the structural testing chapter).
-Time
+*  **Reference**:
 
-Systems rely on dates and times. What happens if the system receives inputs that are not ordered in regards to date and time?
-Timeouts: Does the system handle timeouts well?
-Concurrency: Does the system handle concurrency well?
+   - In OOP systems, objects refer to other objects. Sometimes the relationships between the objects are extensive and there may be external dependencies. What happens if these dependencies do not behave as expected?
+   - Required action: When testing a method, consider:
 
-Equivalent classes and boundary analysis altogether
+      * What it references outside its scope
+      * What external dependencies it has
+      * Whether it depends on the object being in a certain state
+      * Any other conditions that must exist
+
+*  **Existence**:
+
+  - Does "something" really exist? What if it does not? Imagine you query a database, and your database returns an empty result. Will our software behave correctly?
+  - Required action: Does the system behave correctly when something that is expected to exist, does not?
+
+*  **Cardinality**:
+
+  - In simple words, our loop performed one step less (or more) than it should.
+   - Required action: Test loops in different situations, such as when it actually performs zero iterations, one iterations, or many. (Loops are further discussed in the structural testing chapter).
+
+*  **Time**
+
+  - Systems rely on dates and times. What happens if the system receives inputs that are not ordered in regards to date and time?
+  - Timeouts: Does the system handle timeouts well?
+  - Concurrency: Does the system handle concurrency well?
+
+## Equivalent classes and boundary analysis altogether
+
 We discussed equivalent class analysis and boundary testing. In practice, testers combine both, in what they call domain testing.
 
 We suggest the following strategy when applying domain testing, highly influenced by how Kaner et al. do:
 
-We read the requirement
-We identify the input and output variables in play, together with their types, and their ranges.
-We identify the dependencies (or independence) among input variables, and how input variables influence the output variable.
-We perform equivalent class analysis (valid and invalid classes).
-We explore the boundaries of these classes.
-We think of a strategy to derive test cases, focusing on minimizing the costs while maximizing fault detection capability.
-We generate a set of test cases that should be executed against the system under test.
-See a series of domain testing examples in our appendix.
+1. We read the requirement
+1. We identify the input and output variables in play, together with their types, and their ranges.
+1. We identify the dependencies (or independence) among input variables, and how input variables influence the output variable.
+1. We perform equivalent class analysis (valid and invalid classes).
+1. We explore the boundaries of these classes.
+1. We think of a strategy to derive test cases, focusing on minimizing the costs while maximizing fault detection capability.
+1. We generate a set of test cases that should be executed against the system under test.
 
-Exercises
-Exercise 1. We have the following method.
+See a series of [domain testing examples](https://sttp.site/chapters/testing-techniques/domain-testing.html) in our appendix.
 
+## Exercises
+
+**Exercise 1**. We have the following method.
+
+```java``
 public String sameEnds(String string) {
   int length = string.length();
   int half = length / 2;
@@ -382,35 +404,40 @@ public String sameEnds(String string) {
   }
 
   return string.substring(0, size);
-}
+}`
+````
+
 Perform boundary analysis on the condition in the for-loop: i < half, i.e. what are the on- and off-point and the in- and out-points? You can give the points in terms of the variables used in the method.
 
-Exercise 2. Perform boundary analysis on the following equality: x == 10. What are the on- and off-points?
+**Exercise 2.** Perform boundary analysis on the following equality: x == 10. What are the on- and off-points?
 
-Exercise 3. A game has the following condition: numberOfPoints <= 570. Perform boundary analysis on the condition. What are the on- and off-point of the condition? Also give an example for both an in-point and an out-point.
+**Exercise 3**. A game has the following condition: numberOfPoints <= 570. Perform boundary analysis on the condition. What are the on- and off-point of the condition? Also give an example for both an in-point and an out-point.
 
-Exercise 4. Regarding boundary analysis of inequalities (e.g., a < 10), which of the following statements is true?
+**Exercise 4**. Regarding boundary analysis of inequalities (e.g., a < 10), which of the following statements is true?
 
-There can only be a single on-point which always makes the condition true.
-There can be multiple on-points for a given condition which may or may not make the condition true.
-There can only be a single off-point which may or may not make the condition false.
-There can be multiple off-points for a given condition which always make the condition false.
-Exercise 5. A game has the following condition: numberOfPoints > 1024. Perform a boundary analysis.
+1. There can only be a single on-point which always makes the condition true.
+1. There can be multiple on-points for a given condition which may or may not make the condition true.
+1. There can only be a single off-point which may or may not make the condition false.
+1. There can be multiple off-points for a given condition which always make the condition false.
 
-Exercise 6. Perform boundary analysis on the following decision: n % 3 == 0 && n % 5 == 0. What are the on- and off-points?
+**Exercise 5**. A game has the following condition: numberOfPoints > 1024. Perform a boundary analysis.
 
-Exercise 7. Which one of the following statements about the CORRECT principles is true?
+**Exercise 6**. Perform boundary analysis on the following decision: n % 3 == 0 && n % 5 == 0. What are the on- and off-points?
 
-We assume that external dependencies are already on the right state for the test (REFERENCE).
-We test different methods from the same class in an isolated way in order to avoid order issues (TIME).
-Whenever we encounter a loop, we always test whether the program works for 0, 1, and 10 iterations (CARDINALITY).
-We always test the behaviour of our program when any expected data does not exist (EXISTENCE).
-Exercise 8. We have a program called IsCat. It works as follows:
+**Exercise 7.** Which one of the following statements about the CORRECT principles is true?
 
-Given an list of prerequisites, it returns either the string "Cat" or the string "Doge". If the number of legs is an even number, it has a tail, the number of lives left is between [1, 9] inclusive, it has sharp nails and the sounds it produces is "miauw", it is a cat. In any other case, it is a doge.
+1. We assume that external dependencies are already on the right state for the test (REFERENCE).
+1. We test different methods from the same class in an isolated way in order to avoid order issues (TIME).
+1. Whenever we encounter a loop, we always test whether the program works for 0, 1, and 10 iterations (CARDINALITY).
+1. We always test the behaviour of our program when any expected data does not exist (EXISTENCE).
+
+**Exercise 8**. We have a program called IsCat. It works as follows:
+
+> Given an list of prerequisites, it returns either the string "Cat" or the string "Doge". If the number of legs is an even number, it has a tail, the number of lives left is between [1, 9] inclusive, it has sharp nails and the sounds it produces is "miauw", it is a cat. In any other case, it is a doge.
 
 First, do boundary analysis on the inputs. Think of on and off points for each of the conditions (while picking in points for the others). Next, appply the category/partition method. What are the minimal and most suitable partitions?
 
+```java
 public class FelineValidator {
     public static final String INVALID_CAT = "doge";
 
@@ -442,10 +469,11 @@ public class FelineValidator {
         return "cat";
     }
 }
-References
-Jeng, B., & Weyuker, E. J. (1994). A simplified domain-testing strategy. ACM Transactions on Software Engineering and Methodology (TOSEM), 3(3), 254-270.
+```
 
-Chapter 7 of Pragmatic Unit Testing in Java 8 with Junit. Langr, Hunt, and Thomas. Pragmatic Programmers, 2015.
+## References
 
-Kaner, Cem, Sowmya Padmanabhan, and Douglas Hoffman. The Domain Testing Workbook. Context Driven Press, 2013.
-Kaner, Cem. What Is a Good Test Case?, 2003. URL: http://testingeducation.org/BBST/testdesign/Kaner_GoodTestCase.pdf
+* Jeng, B., & Weyuker, E. J. (1994). A simplified domain-testing strategy. ACM Transactions on Software Engineering and Methodology (TOSEM), 3(3), 254-270.
+* Chapter 7 of Pragmatic Unit Testing in Java 8 with Junit. Langr, Hunt, and Thomas. Pragmatic Programmers, 2015.
+* Kaner, Cem, Sowmya Padmanabhan, and Douglas Hoffman. The Domain Testing Workbook. Context Driven Press, 2013.
+* Kaner, Cem. What Is a Good Test Case?, 2003. URL: (http://testingeducation.org/BBST/testdesign/Kaner_GoodTestCase.pdf)
