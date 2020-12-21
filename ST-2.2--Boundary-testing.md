@@ -386,7 +386,7 @@ See a series of [domain testing examples](https://sttp.site/chapters/testing-tec
 
 **Exercise 1**. We have the following method.
 
-```java``
+```java
 public String sameEnds(String string) {
   int length = string.length();
   int half = length / 2;
@@ -404,9 +404,8 @@ public String sameEnds(String string) {
   }
 
   return string.substring(0, size);
-}`
-````
-
+}
+```
 Perform boundary analysis on the condition in the for-loop: i < half, i.e. what are the on- and off-point and the in- and out-points? You can give the points in terms of the variables used in the method.
 
 **Exercise 2.** Perform boundary analysis on the following equality: x == 10. What are the on- and off-points?
@@ -459,6 +458,7 @@ public class FelineValidator {
      * @param sound
      * @return String
      */
+
     public String isCat(int numberOfLegs, boolean hasTail, int numberOfLives, boolean hasSharpNails, String sound) {
         if (!(numberOfLegs % 2 == 0)) return INVALID_CAT;
         if (!hasTail) return INVALID_CAT;
