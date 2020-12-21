@@ -1,6 +1,6 @@
-##Testing vs Writing Tests
+## Testing verus Writing Tests
 
-TL;DR: Testing is different from writing tests. Developers write tests as a a way to give them space to think and confidence for refactoring. Testing focuses on finding bugs. Both should be done.
+**TL;DR**: Testing is different from writing tests. Developers write tests as a a way to give them space to think and confidence for refactoring. Testing focuses on finding bugs. Both should be done.
 
 We are right now at a point where developers do know that they need to write automated tests. After all, ideas such as Kent Beck's Extreme Programming and Test-Driven Development, Michael Feather's on the synergy between testing and design, Steve Freeman's and Nat Pryce's on how to grow an Object-Oriented software guided by tests, DHH and Ruby on Rails on making sure that a web framework comes with a testing framework, etc, really stuck.
 
@@ -21,8 +21,9 @@ I recently asked my 1st year CS students on what kinds of mistakes they have don
 - Programs that don't work when inputs are invalid, such as null, or do not conform to what's expected (e.g., a string that represents the name of a file to open containing an extra space at the beginning).
 - Programs that don't work because the value is either out of boundaries or in the boundary. For example, if you have an if that expects a number to be greater than 10, what happens if the number is smaller than 10? Or precisely 10?
 - Dependencies that are not there, e.g., your program reads from a file, but the file may not be there.
-Among others.
-- Regardless of your experience, I am sure you also have faced some of these bugs before. But how often do developers actually explore and write such test cases? I feel not that much. (If you are an empirical software engineering researcher, this is a good question to answer).
+- Among others.
+
+Regardless of your experience, I am sure you also have faced some of these bugs before. But how often do developers actually explore and write such test cases? I feel not that much. (If you are an empirical software engineering researcher, this is a good question to answer)._
 
 Robert Binder in his 2000 book (p.45) makes a distinction between "fault-directed" versus" "conformance directed" testing:
 
