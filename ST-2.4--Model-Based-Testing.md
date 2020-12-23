@@ -18,7 +18,7 @@ A decision table is a table containing the conditions and the actions performed 
 
 In general, a decision table looks like the following:
 
-[](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting.jpg)
 
 This table contains all the combinations of conditions explicitly. Later we will look at ways to reduce the number of combinations in the table and in this way reduce the cost of testing all the combinations.
 
@@ -34,7 +34,7 @@ In the decision table, international services and automatic renewal will be turn
 
 The decision table is as follows:
 
-[](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting002.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting002.jpg)
 
 You can see the different prices for the combinations of international services and automatic renewal.
 
@@ -44,15 +44,15 @@ Essentially, "dc" is a combination of two columns. These two columns have the sa
 
 If the decision table is as follows:
 
-[](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting003.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting003.jpg)
 
 It can be expanded to:
 
-[](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting004.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting004.jpg)
 
 After expanding we can remove the duplicate columns. We end up with the decision table below:
 
-[](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting005.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting005.jpg)
 
 Let us now go back to the Phone Subscription example, and add another condition to it:
 
@@ -76,7 +76,7 @@ This is achieved by using a default action. A default action means that if a com
 
 If we set the default charge rate to 10 per month the new decision table can be a bit smaller:
 
-[](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting006.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting006.jpg)
 
  - [video DECISION TABLES](https://youtu.be/1u1qfJ2IrpU)
 
@@ -103,7 +103,7 @@ By choosing the test cases efficiently, MC/DC needs fewer tests than all variant
 
 In order to derive the tests, we expand and rearrange the decision table of the Phone Subscription example as follows:
 
-[](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting007.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting007.jpg)
 
 First, we look at the first condition (v1) and we try to find pairs of combinations that would cover this condition according to MC/DC. We look for combinations where only International Services and the price/month change. The possible pairs are: {v1, v5}, {v2, v6}, {v3, v7} and {v4, v8}. Testing both of the combinations in any of these pairs would give MC/DC for the first condition.
 
@@ -181,7 +181,7 @@ So far, all the decision tables we have discussed have boolean conditions (i.e.,
 
 Take the decision table for the phone subscriptions, discussed earlier. Initially, this only contained the international and auto-renewal conditions. A non-boolean can be introduced to represent a data limit. The amount of data can be unlimited (∞), 8 GB, or none (0 GB).
 
-[](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting008.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/CreatingDecisionTablesModel-BasedTesting008.jpg)
 
 With two boolean conditions and one condition with three possible values, the possible number of variants is 2 . 2 . 3 = 12. The decision table only shows 66. The unspecified columns implicitly represent invalid combinations. For example, an international subscription without data would not be possible.
 
@@ -210,29 +210,29 @@ Besides states and transitions, a state machine has an initial state and events.
 
 There are some agreements on how to make the models. The notation we use is the Unified Modelling Language, UML. For the state diagrams that means we use the following symbols:
 
-[](https://github.com/aridiosilva/TDD/blob/main/StateMachinSimbols.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/StateMachinSimbols.jpg)
 
 For the following examples we model a (part of a) phone. We start simply with a state machine that models the phone's ability to be locked or unlocked.
 
 A phone that can be either locked or unlocked has two states: locked and unlocked. Before there were face recognition and fingerprint sensors, you had to enter a password to unlock the phone. A correct password unlocks the phone and if an incorrect password is given, the phone stays locked. Finally, an unlocked phone can be locked again by pushing the lock button. We can use these events in the state machine.
 
-[](https://github.com/aridiosilva/TDD/blob/main/locked_unlocked_machine%20(1).svg)
+![](https://github.com/aridiosilva/TDD/blob/main/locked_unlocked_machine%20(1).svg)
 
 In the diagram the initial state is LOCKED, because usually when someone starts using their phone, it is locked. This should be represented in the initial state of the state machine.
 
 Sometimes an event can lead to multiple states, depending on a certain condition. To model this in the state machines, we use conditional transitions. These transitions are only performed if the event happens and if the condition is true. The conditions often depend on a certain value being used in the state machine. To modify these values when a transition is taken in the state machine, we use actions. Actions are associated with a transition and are performed when the system uses that transition to go into another state. The notation for conditions and actions is as follows:
 
-[] (https://github.com/aridiosilva/TDD/blob/main/StateMachinSimbols002.jpg)
+![] (https://github.com/aridiosilva/TDD/blob/main/StateMachinSimbols002.jpg)
 
 When a user types the wrong password four times in a row, the phone becomes blocked. We use n in the model to represent the number of failed attempts. Let us look at the conditional transitions that we need to model this behaviour.
 
-[](https://github.com/aridiosilva/TDD/blob/main/blocked_condition_machine.svg)
+![](https://github.com/aridiosilva/TDD/blob/main/blocked_condition_machine.svg)
 
 When n (the number of failed unlock attempts) is smaller than 3, the phone stays in LOCKED state. However, when n is equal to 3, the phone goes to BLOCKED. Here we have an event, wrong password, that can lead to different states based on the condition.
 
 In the previous state machine, n never changes. This means that the phone will never go to its BLOCKED state, as that requires n to be equal to 3. We can add actions to the state machine to make n change correctly.
 
-[](https://github.com/aridiosilva/TDD/blob/main/blocked_complete_machine003.svg)
+![](https://github.com/aridiosilva/TDD/blob/main/blocked_complete_machine003.svg)
 
 These added actions are to set n to n+1 when an incorrect password is given and to 0 when a correct password is given. This way the state machine will be in the BLOCKED state when a wrong password is given four times in a row.
 
@@ -288,23 +288,23 @@ This is demonstrated in the example below.
 
 To make the transition tree more interesting, we modify the phone's state machine to have an OFF state instead of a BLOCKED state. See the state machine below:
 
-[Phone state machine with off](https://github.com/aridiosilva/TDD/blob/main/phone_off_machine.svg)
+![Phone state machine with off](https://github.com/aridiosilva/TDD/blob/main/phone_off_machine.svg)
 
 The root node of the transition tree is the initial state of the state machine. We append a number to make it easier to distinguish this node from other nodes of the same state.
 
-[Root node transition tree](https://github.com/aridiosilva/TDD/blob/main/transition_tree_0.svg)
+![Root node transition tree](https://github.com/aridiosilva/TDD/blob/main/transition_tree_0.svg)
 
 For each outgoing transition from the OFF state we add a child node to OFF_0.
 
-[Two level transition tree](https://github.com/aridiosilva/TDD/blob/main/transition_tree_1.svg)
+![Two level transition tree](https://github.com/aridiosilva/TDD/blob/main/transition_tree_1.svg)
 
 One node was added, so we continue by adding children to that node.
 
-[Three level transition tree](https://github.com/aridiosilva/TDD/blob/main/transition_tree_2.svg)
+![Three level transition tree](https://github.com/aridiosilva/TDD/blob/main/transition_tree_2.svg)
 
 The only state we have not seen yet is UNLOCKED in the UNLOCKED_0 node. Therefore, this is the only node we should add children to.
 
-[Final phone transition tree](https://github.com/aridiosilva/TDD/blob/main/transition_tree_3.svg)
+![Final phone transition tree](https://github.com/aridiosilva/TDD/blob/main/transition_tree_3.svg)
 
 Now all the states of the nodes in the lowest layer have been visited so the transition tree is done.
 
@@ -334,15 +334,15 @@ We construct a transition table as follows:
 
 We take a look at the same state machine for which we created a transition table:
 
-[](https://github.com/aridiosilva/TDD/blob/main/phone_off_machine%2004.svg)
+![](https://github.com/aridiosilva/TDD/blob/main/phone_off_machine%2004.svg)
 
 To make the transition table we list all the states and events in the table:
 
-[](https://github.com/aridiosilva/TDD/blob/main/TtransitionTable001.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/TtransitionTable001.jpg)
 
 Then we fill the table with the states that the transitions in the state machine point to:
 
-[](https://github.com/aridiosilva/TDD/blob/main/TtransitionTable002.jpg)
+![](https://github.com/aridiosilva/TDD/blob/main/TtransitionTable002.jpg)
 
 We can see that there is, for example, a transition from UNLOCKED to LOCKED when the event lock button is triggered.
 
@@ -362,7 +362,7 @@ Up till now, we have looked at simple and small state machines. When the modelle
 
 The notation of the super-state is as follows:
 
-[Super state notation](https://github.com/aridiosilva/TDD/blob/main/super_state_symbol.svg)
+![Super state notation](https://github.com/aridiosilva/TDD/blob/main/super_state_symbol.svg)
 
 As a super state is, in essence, a state machine that can be used as a state, we know what should be inside the super state. The super state generally consists of multiple states and transitions, and it always has to have an initial state. Any transition going into the super state goes to the initial state of the super state. A transition going out of the super state means that if the event on this transition is triggered in any of the super state's states, the system transitions into the state this transition points to.
 
@@ -372,11 +372,11 @@ With the super states and the collapsing of super states we can modularise and c
 
 We can use a super state even in the small example of a phone's state machine. The two states **LOCKED **and **UNLOCKED **both represent the system in some sort of **ON **state. We can use this to create a super state called **ON**.
 
-[Super state example](https://github.com/aridiosilva/TDD/blob/main/phone_super_state_001.svg)
+![Super state example](https://github.com/aridiosilva/TDD/blob/main/phone_super_state_001.svg)
 
 Now we can also simplify the state machine by collapsing the super state:
 
-[Collapsed super state example](https://github.com/aridiosilva/TDD/blob/main/phone_collapsed_001.svg)
+![Collapsed super state example](https://github.com/aridiosilva/TDD/blob/main/phone_collapsed_001.svg)
 
 **Regions**: So far, we have had super states that contain one state machine. Here, the system is in only one state of the super state at once. In some cases, it may be useful to allow the system to be in multiple states at once. This is achieved with regions.
 
