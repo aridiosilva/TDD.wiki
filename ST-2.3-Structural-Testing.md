@@ -373,15 +373,7 @@ To get 100\%100% path coverage, we would have to test all the possible combinati
 
 We make a truth table to find the combinations:
 
-**Tests	A	B	C	Outcome**
-1	T	T	T	T
-2	T	T	F	T
-3	T	F	T	T
-4	T	F	F	F
-5	F	T	T	F
-6	F	T	F	F
-7	F	F	T	F
-8	F	F	F	F
+![decisionTablePathCoverage](https://github.com/aridiosilva/TDD/blob/main/decisionTablePathCoverage.jpg)
 
 This means that, for full path coverage, we would need 8 tests just to cover this if statement. It is a large number for just a single statement.
 
@@ -409,11 +401,10 @@ Note that we have been avoiding lazy (short-circuit) operators (i.e., && and ||)
 
 We make the truth table to find the combinations:
 
+![truth table Lazy vs eager operators](https://github.com/aridiosilva/TDD/blob/main/truthTableLazyXSeagerOperators.jpg)
+
 **Tests	A	B	C	Outcome**
-1	T	T	dc	T
-2	T	F	T	T
-3	T	F	F	F
-4	F	dc	dc	F
+
 ('dc' represents "don't care" values.)
 
 For this particular example, if the A is false, then the rest of the expression will be not evaluated anymore, because the result of the entire statement will be automatically false. Moreover, for the second part of the expression, if B is true, then the entire proposition (B || C) is already true, so we "don't care" about the value of the C.
@@ -495,15 +486,7 @@ If the applicant has good character and either a degree or experience in the fie
 
 To test this program, we first use the truth table for A && (B || C) to see all the combinations and their outcomes. In this case, we have 3 decisions and 2^3 is 8, therefore we have tests that go from 1 to 8:
 
-**Tests	Character	Degree	Experience	Decision**
-1	T	T	T	T
-2	T	T	F	T
-3	T	F	T	T
-4	T	F	F	F
-5	F	T	T	F
-6	F	T	F	F
-7	F	F	T	F
-8	F	F	F	F
+![](https://github.com/aridiosilva/TDD/blob/main/truthTableMDxDC.jpg)
 
 Our goal will be to apply the MC/DC criterion to these test cases, and select N+1N+1, in this case 3+1=43+1=4, tests. In this case, the 4 four tests that satisfy that MC/DC coverage is {2, 3, 4, 6}.
 
@@ -624,11 +607,11 @@ public boolean remove(Object o) {
 }
 ```
 
-This is the implementation of JDK8's LinkedList remove method. Source: OpenJDK.
+This is the implementation of JDK8's LinkedList remove method. Source: [OpenJDK](http://hg.openjdk.java.net/jdk8/jdk8/jdk/file/687fd7c7986d/src/share/classes/java/util/LinkedList.java).
 
 **Exercise 1**. Give a test suite (i.e. a set of tests) that achieves 100\%100% line coverage on the remove method. Use as few tests as possible.
 
-The documentation on Java 8's LinkedList methods, that may be needed in the tests, can be found in its Javadoc.
+The documentation on Java 8's LinkedList methods, that may be needed in the tests, can be found in its [Javadoc](https://devdocs.io/openjdk~8/java/util/linkedlist).
 
 **Exercise 2**. Create the control-flow graph (CFG) for the remove method.
 
@@ -648,15 +631,7 @@ The documentation on Java 8's LinkedList methods, that may be needed in the test
 
 Exercise 5. Consider the decision (A or C) and B with the corresponding decision table:
 
-**Decision	A	B	C	(A | C) & B**
-1	T	T	T	T
-2	T	T	F	T
-3	T	F	T	F
-4	T	F	F	F
-5	F	T	T	T
-6	F	T	F	F
-7	F	F	T	F
-8	F	F	F	F
+[](https://github.com/aridiosilva/TDD/blob/main/DecisionTableExercise5StructuralTesting.jpg)
 
 What is the set with the minimum number of tests needed for 100\%100% MC/DC (Modified Condition / Decision Coverage)?
 
