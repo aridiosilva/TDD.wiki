@@ -770,10 +770,10 @@ What feedback should you give to the developer, that used this expression, about
 
 * Chilenski, J. J. (2001). An investigation of three forms of the modified condition decision coverage (MCDC) criterion. Office of Aviation Research. (http://www.tc.faa.gov/its/worldpac/techrpt/ar01-18.pdf)
 
-Cem Kaner on Code Coverage: (http://www.badsoftware.com/coverage.htm)
+* Cem Kaner on Code Coverage: (http://www.badsoftware.com/coverage.htm)
 
-Arie van Deursen on Code Coverage: (http://avandeursen.com/2013/11/19/test-coverage-not-for-managers/)
+* Arie van Deursen on Code Coverage: (http://avandeursen.com/2013/11/19/test-coverage-not-for-managers/)
 
-Hutchins, M., Foster, H., Goradia, T., & Ostrand, T. (1994, May). Experiments of the effectiveness of data flow-and control flow-based test adequacy criteria. In Proceedings of the 16th international conference on Software engineering (pp. 191-200). IEEE Computer Society Press.
+* Hutchins, M., Foster, H., Goradia, T., & Ostrand, T. (1994, May). Experiments of the effectiveness of data flow-and control flow-based test adequacy criteria. In Proceedings of the 16th international conference on Software engineering (pp. 191-200). IEEE Computer Society Press.
 
-Namin, A. S., & Andrews, J. H. (2009, July). The influence of size and coverage on test suite effectiveness. In Proceedings of the eighteenth international symposium on Software testing and analysis (pp. 57-68). ACM.
+* Namin, A. S., & Andrews, J. H. (2009, July). The influence of size and coverage on test suite effectiveness. In Proceedings of the eighteenth international symposium on Software testing and analysis (pp. 57-68). ACM.
